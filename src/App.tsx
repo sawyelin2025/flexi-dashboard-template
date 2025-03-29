@@ -25,6 +25,12 @@ import Billing from "@/pages/template/billing";
 import Settings from "@/pages/template/settings";
 import ProjectManagement from "@/pages/template/project-management";
 
+// Frontend templates
+import EcommerceFrontend from "@/pages/template/frontend/ecommerce";
+import ProductDetail from "@/pages/template/frontend/ecommerce/product-detail";
+import CMSFrontend from "@/pages/template/frontend/cms";
+import ArticleDetail from "@/pages/template/frontend/cms/article-detail";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -36,7 +42,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           
-          {/* Template Routes */}
+          {/* Admin Panel Template Routes */}
           <Route path="/template" element={<DashboardLayout />}>
             <Route index element={<Navigate to="/template/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
@@ -59,6 +65,17 @@ const App = () => (
             <Route path="inbox" element={<Inbox />} />
             <Route path="billing" element={<Billing />} />
             <Route path="settings" element={<Settings />} />
+          </Route>
+          
+          {/* Frontend Template Routes */}
+          <Route path="/template/frontend">
+            {/* Ecommerce Frontend */}
+            <Route path="ecommerce" element={<EcommerceFrontend />} />
+            <Route path="ecommerce/products/:id" element={<ProductDetail />} />
+            
+            {/* CMS Frontend */}
+            <Route path="cms" element={<CMSFrontend />} />
+            <Route path="cms/article/:id" element={<ArticleDetail />} />
           </Route>
           
           <Route path="*" element={<NotFound />} />
