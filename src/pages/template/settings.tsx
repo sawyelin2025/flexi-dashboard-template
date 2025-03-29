@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Bell, Globe, Lock, LogOut, Moon, Save, Sun, User, UserCog } from "lucide-react";
 
@@ -13,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
 
 const SettingsPage = () => {
   const [activeTab, setActiveTab] = useState("profile");
