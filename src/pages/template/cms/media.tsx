@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Clock, Download, FileText, Filter, Image, MoreHorizontal, Music, Plus, Search, Trash, Upload, Video } from "lucide-react";
 
@@ -182,7 +181,7 @@ const MediaPage = () => {
                 <SelectValue placeholder="All Types" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Types</SelectItem>
+                <SelectItem value="all-types">All Types</SelectItem>
                 <SelectItem value="image/">Images</SelectItem>
                 <SelectItem value="video/">Videos</SelectItem>
                 <SelectItem value="audio/">Audio</SelectItem>

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { CalendarRange, Check, Circle, Filter, MoreHorizontal, Plus, Search, UserPlus, X } from "lucide-react";
 
@@ -142,7 +141,7 @@ const UsersPage = () => {
                 <SelectValue placeholder="All Roles" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Roles</SelectItem>
+                <SelectItem value="all-roles">All Roles</SelectItem>
                 <SelectItem value="Admin">Admin</SelectItem>
                 <SelectItem value="Editor">Editor</SelectItem>
                 <SelectItem value="Author">Author</SelectItem>
@@ -154,7 +153,7 @@ const UsersPage = () => {
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Statuses</SelectItem>
+                <SelectItem value="all-statuses">All Statuses</SelectItem>
                 <SelectItem value="Active">Active</SelectItem>
                 <SelectItem value="Inactive">Inactive</SelectItem>
               </SelectContent>

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Circle, Edit, Eye, Filter, MoreHorizontal, Plus, Search, Trash } from "lucide-react";
 
@@ -143,7 +142,7 @@ const PostsPage = () => {
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Statuses</SelectItem>
+                <SelectItem value="all-statuses">All Statuses</SelectItem>
                 <SelectItem value="Published">Published</SelectItem>
                 <SelectItem value="Draft">Draft</SelectItem>
                 <SelectItem value="Scheduled">Scheduled</SelectItem>
@@ -154,7 +153,7 @@ const PostsPage = () => {
                 <SelectValue placeholder="All Categories" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Categories</SelectItem>
+                <SelectItem value="all-categories">All Categories</SelectItem>
                 {categories.map((category) => (
                   <SelectItem key={category} value={category}>
                     {category}
