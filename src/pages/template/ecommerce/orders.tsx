@@ -3,11 +3,13 @@ import { useState } from "react";
 import { Calendar as CalendarIcon, Download, Eye, Filter, MoreHorizontal, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TemplateHeader } from "@/components/template/template-header";
 
 type Order = {
   id: string;
@@ -122,81 +124,82 @@ const OrdersPage = () => {
   };
 
   return (
-    <Card className="animate-fade-in">
-      <CardHeader>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <CardTitle>Orders</CardTitle>
-            <CardDescription>Manage your customer orders</CardDescription>
-          </div>
-          <Button variant="outline">
-            <Download className="mr-2 h-4 w-4" />
-            Export
-          </Button>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="flex flex-col sm:flex-row gap-4 mb-6">
-          <div className="relative flex-1">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search orders by ID, customer, or email..."
-              className="pl-8"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
-          <div className="flex gap-2">
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="All Statuses" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="">All Statuses</SelectItem>
-                <SelectItem value="Pending">Pending</SelectItem>
-                <SelectItem value="Processing">Processing</SelectItem>
-                <SelectItem value="Completed">Completed</SelectItem>
-                <SelectItem value="Cancelled">Cancelled</SelectItem>
-                <SelectItem value="Refunded">Refunded</SelectItem>
-              </SelectContent>
-            </Select>
-            <Button variant="outline" size="icon">
-              <Filter className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
+    <div className="space-y-6">
+      <TemplateHeader 
+        title="Orders" 
+        description="Manage your customer orders"
+        helpText="View, track, and manage all customer orders in one place."
+      >
+        <Button variant="outline">
+          <Download className="mr-2 h-4 w-4" />
+          Export
+        </Button>
+      </TemplateHeader>
 
-        <div className="rounded-md border">
-          <div className="relative w-full overflow-auto">
-            <table className="w-full caption-bottom text-sm">
-              <thead className="bg-muted/50">
-                <tr className="border-b">
-                  <th className="h-12 px-4 text-left align-middle font-medium">Order ID</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Customer</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Date</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Total</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Status</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Payment</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
+      <Card>
+        <CardContent className="p-6">
+          <div className="flex flex-col sm:flex-row gap-4 mb-6">
+            <div className="relative flex-1">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search orders by ID, customer, or email..."
+                className="pl-8"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+            <div className="flex gap-2">
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="All Statuses" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="">All Statuses</SelectItem>
+                  <SelectItem value="Pending">Pending</SelectItem>
+                  <SelectItem value="Processing">Processing</SelectItem>
+                  <SelectItem value="Completed">Completed</SelectItem>
+                  <SelectItem value="Cancelled">Cancelled</SelectItem>
+                  <SelectItem value="Refunded">Refunded</SelectItem>
+                </SelectContent>
+              </Select>
+              <Button variant="outline" size="icon">
+                <Filter className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+
+          <div className="rounded-md border overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Order ID</TableHead>
+                  <TableHead>Customer</TableHead>
+                  <TableHead className="hidden md:table-cell">Date</TableHead>
+                  <TableHead className="hidden md:table-cell">Total</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="hidden md:table-cell">Payment</TableHead>
+                  <TableHead>Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {filteredOrders.map((order) => (
-                  <tr key={order.id} className="border-b">
-                    <td className="p-4 align-middle font-medium">{order.id}</td>
-                    <td className="p-4 align-middle">
+                  <TableRow key={order.id}>
+                    <TableCell className="font-medium">{order.id}</TableCell>
+                    <TableCell>
                       <div>{order.customer}</div>
                       <div className="text-xs text-muted-foreground">{order.email}</div>
-                    </td>
-                    <td className="p-4 align-middle">{order.date}</td>
-                    <td className="p-4 align-middle">${order.total.toFixed(2)}</td>
-                    <td className="p-4 align-middle">
+                      <div className="md:hidden text-xs text-muted-foreground mt-1">{order.date}</div>
+                      <div className="md:hidden text-xs font-medium mt-1">${order.total.toFixed(2)}</div>
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell">{order.date}</TableCell>
+                    <TableCell className="hidden md:table-cell">${order.total.toFixed(2)}</TableCell>
+                    <TableCell>
                       <Badge variant="secondary" className={getStatusColor(order.status)}>
                         {order.status}
                       </Badge>
-                    </td>
-                    <td className="p-4 align-middle">{order.paymentMethod}</td>
-                    <td className="p-4 align-middle">
+                    </TableCell>
+                    <TableCell className="hidden md:table-cell">{order.paymentMethod}</TableCell>
+                    <TableCell>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon">
@@ -214,15 +217,15 @@ const OrdersPage = () => {
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
-        </div>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </div>
   );
 };
 
