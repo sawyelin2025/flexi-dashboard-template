@@ -1,8 +1,34 @@
-# Welcome to your Lovable project
+
+# Dashboard Template
 
 ## Project info
 
 **URL**: https://lovable.dev/projects/088bc2ed-d4ad-412c-98ad-08b0031159af
+
+## Features
+
+- ✅ Responsive dashboard layout with sidebar navigation
+- ✅ Light/dark mode support
+- ✅ Multiple template categories (Admin, E-commerce, CMS, Analytics, etc.)
+- ✅ Mobile-friendly design
+- ✅ Easily customizable and extensible
+- ✅ Ready for real data integration
+
+## Template Structure
+
+This dashboard includes several ready-to-use templates that can be easily adapted for your projects:
+
+- **Dashboard**: General purpose admin dashboard
+- **Analytics**: Data visualization and reporting
+- **E-commerce**: Online store management (products, orders, customers)
+- **CMS**: Content management (pages, posts, media)
+- **Users**: User management and permissions
+- **Calendar**: Event scheduling and management
+- **Inbox**: Messaging and notifications
+- **Billing**: Payment and subscription management
+- **Settings**: System configuration
+
+Each template can be used as a starting point for your application, with placeholders for real data integration.
 
 ## How can I edit this code?
 
@@ -36,29 +62,26 @@ npm i
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Adapting Templates for Real Data
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Each template is designed to be easily connected to real data sources. See the [Template Guide](./docs/TEMPLATE_GUIDE.md) for detailed instructions on:
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- Replacing mock data with real API calls
+- Integrating with backend services
+- Creating new template categories
+- Making components mobile-friendly
 
 ## What technologies are used for this project?
 
-This project is built with .
+This project is built with:
 
 - Vite
 - TypeScript
 - React
 - shadcn-ui
 - Tailwind CSS
+- Tanstack React Query
+- Recharts for data visualization
 
 ## How can I deploy this project?
 

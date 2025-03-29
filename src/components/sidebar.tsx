@@ -11,7 +11,8 @@ import {
   Settings,
   ShoppingCart,
   Users,
-  X
+  X,
+  Trello
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -72,6 +73,12 @@ export function Sidebar({ isOpen, setIsOpen, className }: SidebarProps) {
         { title: "Posts", href: "/template/cms/posts" },
         { title: "Media", href: "/template/cms/media" },
       ]
+    },
+    {
+      title: "Project Management",
+      href: "/template/project-management",
+      icon: Trello,
+      category: "apps"
     },
     {
       title: "Users",

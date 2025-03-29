@@ -10,7 +10,8 @@ import {
   Settings, 
   ShoppingCart, 
   Users, 
-  X 
+  X,
+  Trello
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,7 @@ export function MobileNav({ isOpen, setIsOpen }: MobileNavProps) {
     { title: "Analytics", href: "/template/analytics", icon: BarChart3 },
     { title: "E-Commerce", href: "/template/ecommerce", icon: ShoppingCart },
     { title: "CMS", href: "/template/cms", icon: Package },
+    { title: "Project Management", href: "/template/project-management", icon: Trello },
     { title: "Users", href: "/template/users", icon: Users },
     { title: "Calendar", href: "/template/calendar", icon: CalendarDays },
     { title: "Inbox", href: "/template/inbox", icon: Mail },

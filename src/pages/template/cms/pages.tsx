@@ -1,6 +1,7 @@
 
 import { useState } from "react";
-import { Circle, Eye, FileText, Filter, MoreHorizontal, Pencil, Plus, Search, Trash } from "lucide-react";
+import { Circle, Eye, Filter, MoreHorizontal, Pencil, Plus, Search, Trash } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,6 +21,7 @@ type Page = {
 const PagesPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
+  const isMobile = useIsMobile();
 
   // Mock data
   const pages: Page[] = [
@@ -124,9 +126,9 @@ const PagesPage = () => {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <div className="flex gap-2">
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[180px]">
+          <div className="flex gap-2 w-full sm:w-auto">
+            <Select value={statusFilter} onValueChange={setStatusFilter} className="flex-1 sm:flex-initial">
+              <SelectTrigger className="w-full sm:w-[180px]">
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent>
@@ -142,25 +144,34 @@ const PagesPage = () => {
           </div>
         </div>
 
-        <div className="rounded-md border">
-          <div className="relative w-full overflow-auto">
-            <table className="w-full caption-bottom text-sm">
-              <thead className="bg-muted/50">
-                <tr className="border-b">
-                  <th className="h-12 px-4 text-left align-middle font-medium">Title</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Status</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Author</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Last Updated</th>
-                  <th className="h-12 px-4 text-left align-middle font-medium">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredPages.map((page) => (
-                  <tr key={page.id} className="border-b">
-                    <td className="p-4 align-middle font-medium">
-                      <div>{page.title}</div>
-                      <div className="text-xs text-muted-foreground">{page.slug}</div>
-                    </td>
+        <div className="rounded-md border overflow-x-auto">
+          <table className="w-full caption-bottom text-sm">
+            <thead className="bg-muted/50">
+              <tr className="border-b">
+                <th className="h-12 px-4 text-left align-middle font-medium">Title</th>
+                {!isMobile && <th className="h-12 px-4 text-left align-middle font-medium">Status</th>}
+                {!isMobile && <th className="h-12 px-4 text-left align-middle font-medium">Author</th>}
+                {!isMobile && <th className="h-12 px-4 text-left align-middle font-medium">Last Updated</th>}
+                <th className="h-12 px-4 text-left align-middle font-medium">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredPages.map((page) => (
+                <tr key={page.id} className="border-b">
+                  <td className="p-4 align-middle font-medium">
+                    <div>{page.title}</div>
+                    <div className="text-xs text-muted-foreground">{page.slug}</div>
+                    {isMobile && (
+                      <div className="mt-1 flex items-center">
+                        <Circle className={`h-2 w-2 mr-2 ${
+                          page.status === "Published" ? "text-green-500" : 
+                          page.status === "Draft" ? "text-yellow-500" : "text-blue-500"
+                        }`} />
+                        <span className="text-xs">{page.status}</span>
+                      </div>
+                    )}
+                  </td>
+                  {!isMobile && (
                     <td className="p-4 align-middle">
                       <div className="flex items-center">
                         <Circle className={`h-2 w-2 mr-2 ${
@@ -170,36 +181,36 @@ const PagesPage = () => {
                         {page.status}
                       </div>
                     </td>
-                    <td className="p-4 align-middle">{page.author}</td>
-                    <td className="p-4 align-middle">{page.lastUpdated}</td>
-                    <td className="p-4 align-middle">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon">
-                            <MoreHorizontal className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem className="cursor-pointer">
-                            <Eye className="mr-2 h-4 w-4" />
-                            View
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="cursor-pointer">
-                            <Pencil className="mr-2 h-4 w-4" />
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem className="text-red-600 cursor-pointer">
-                            <Trash className="mr-2 h-4 w-4" />
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                  )}
+                  {!isMobile && <td className="p-4 align-middle">{page.author}</td>}
+                  {!isMobile && <td className="p-4 align-middle">{page.lastUpdated}</td>}
+                  <td className="p-4 align-middle">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem className="cursor-pointer">
+                          <Eye className="mr-2 h-4 w-4" />
+                          View
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="cursor-pointer">
+                          <Pencil className="mr-2 h-4 w-4" />
+                          Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="text-red-600 cursor-pointer">
+                          <Trash className="mr-2 h-4 w-4" />
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </CardContent>
     </Card>

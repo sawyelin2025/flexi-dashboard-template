@@ -23,6 +23,7 @@ import Calendar from "@/pages/template/calendar";
 import Inbox from "@/pages/template/inbox";
 import Billing from "@/pages/template/billing";
 import Settings from "@/pages/template/settings";
+import ProjectManagement from "@/pages/template/project-management";
 
 const queryClient = new QueryClient();
 
@@ -50,6 +51,8 @@ const App = () => (
             <Route path="cms/pages" element={<CmsPages />} />
             <Route path="cms/posts" element={<CmsPosts />} />
             <Route path="cms/media" element={<CmsMedia />} />
+            
+            <Route path="project-management" element={<ProjectManagement />} />
             
             <Route path="users" element={<Users />} />
             <Route path="calendar" element={<Calendar />} />
