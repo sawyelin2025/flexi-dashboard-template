@@ -3,7 +3,7 @@
  * This is a template for creating API services.
  * Copy this file and modify it for your specific data model.
  */
-import { api } from '@/lib/api';
+import { ApiService } from '@/lib/api';
 
 // Replace 'ItemType' with your actual data type
 interface ItemType {
@@ -16,7 +16,7 @@ export const itemsService = {
   // Get all items
   getItems: async (): Promise<ItemType[]> => {
     // When connecting to a real API, uncomment this:
-    // return api.get('/api/items');
+    // return ApiService.get('/api/items');
     
     // For development, return mock data:
     return mockItems;
@@ -25,7 +25,7 @@ export const itemsService = {
   // Get a single item by ID
   getItem: async (id: number): Promise<ItemType> => {
     // When connecting to a real API, uncomment this:
-    // return api.get(`/api/items/${id}`);
+    // return ApiService.get(`/api/items/${id}`);
     
     // For development, return mock data:
     const item = mockItems.find(item => item.id === id);
@@ -36,7 +36,7 @@ export const itemsService = {
   // Create a new item
   createItem: async (data: Omit<ItemType, 'id'>): Promise<ItemType> => {
     // When connecting to a real API, uncomment this:
-    // return api.post('/api/items', data);
+    // return ApiService.post('/api/items', data);
     
     // For development, return mock data with a new ID:
     const newItem = {
@@ -50,7 +50,7 @@ export const itemsService = {
   // Update an existing item
   updateItem: async (id: number, data: Partial<ItemType>): Promise<ItemType> => {
     // When connecting to a real API, uncomment this:
-    // return api.put(`/api/items/${id}`, data);
+    // return ApiService.put(`/api/items/${id}`, data);
     
     // For development, update mock data:
     const index = mockItems.findIndex(item => item.id === id);
@@ -63,7 +63,7 @@ export const itemsService = {
   // Delete an item
   deleteItem: async (id: number): Promise<void> => {
     // When connecting to a real API, uncomment this:
-    // return api.delete(`/api/items/${id}`);
+    // return ApiService.delete(`/api/items/${id}`);
     
     // For development, remove from mock data:
     const index = mockItems.findIndex(item => item.id === id);
