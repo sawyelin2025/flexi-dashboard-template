@@ -94,6 +94,17 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+  
+  /* Premium typography enhancements */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+    font-feature-settings: "salt" 1, "ss01" 1;
+  }
+  
+  /* Enhanced focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary/50 ring-offset-2 ring-offset-background transition-shadow duration-300;
+  }
 }
 
 @layer utilities {
@@ -106,48 +117,124 @@
     display: none;
   }
   
+  /* Enhanced animations */
   .animate-fade-in {
-    animation: fadeIn 0.5s ease-in-out;
+    animation: fadeIn 0.7s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
   .animate-slide-in-left {
-    animation: slideInLeft 0.3s ease-in-out;
+    animation: slideInLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
   .animate-slide-in-right {
-    animation: slideInRight 0.3s ease-in-out;
+    animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
   .animate-slide-in-up {
-    animation: slideInUp 0.3s ease-in-out;
+    animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
   .animate-slide-in-down {
-    animation: slideInDown 0.3s ease-in-out;
+    animation: slideInDown 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Glass morphism utility */
+  .glass {
+    @apply bg-background/80 backdrop-blur-lg border border-border/50;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Premium card style */
+  .card-premium {
+    @apply border border-border/50 bg-gradient-to-br from-background to-muted/50 shadow-lg hover:shadow-xl transition-all duration-500;
+  }
+  
+  /* Stylish transition for buttons and interactive elements */
+  .transition-premium {
+    @apply transition-all duration-300 ease-in-out transform hover:-translate-y-1 hover:shadow-md;
+  }
+  
+  /* Hover effect for link-like elements */
+  .hover-link {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary 
+           after:transition-all after:duration-300 hover:after:w-full;
   }
 }
 
+/* Enhanced keyframe animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 @keyframes slideInLeft {
-  from { transform: translateX(-20px); opacity: 0; }
+  from { transform: translateX(-30px); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
 }
 
 @keyframes slideInRight {
-  from { transform: translateX(20px); opacity: 0; }
+  from { transform: translateX(30px); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
 }
 
 @keyframes slideInUp {
-  from { transform: translateY(20px); opacity: 0; }
+  from { transform: translateY(30px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
 
 @keyframes slideInDown {
-  from { transform: translateY(-20px); opacity: 0; }
+  from { transform: translateY(-30px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+/* Stylish loading animations */
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Stylish page transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-transition-exit {
+  opacity: 1;
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+/* Premium-looking scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
 }
