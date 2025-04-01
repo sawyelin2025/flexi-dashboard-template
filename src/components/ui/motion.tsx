@@ -1,12 +1,13 @@
 
-import { motion } from "framer-motion";
+import { motion, HTMLMotionProps } from "framer-motion";
 import React from "react";
 
-interface MotionDivProps extends React.HTMLAttributes<HTMLDivElement> {
+interface MotionDivProps {
   children: React.ReactNode;
   delay?: number;
   duration?: number;
   type?: "fadeIn" | "slideInFromLeft" | "slideInFromRight" | "slideInFromBottom" | "slideInFromTop" | "scale" | "bounce";
+  className?: string;
 }
 
 export const MotionDiv = ({
@@ -14,8 +15,9 @@ export const MotionDiv = ({
   delay = 0,
   duration = 0.5,
   type = "fadeIn",
+  className,
   ...props
-}: MotionDivProps) => {
+}: MotionDivProps & Omit<HTMLMotionProps<"div">, "animate" | "initial" | "transition">) => {
   const animations = {
     fadeIn: {
       initial: { opacity: 0 },
@@ -64,6 +66,7 @@ export const MotionDiv = ({
 
   return (
     <motion.div
+      className={className}
       {...props}
       initial={selectedAnimation.initial}
       animate={selectedAnimation.animate}
@@ -74,16 +77,23 @@ export const MotionDiv = ({
   );
 };
 
+interface MotionHoverProps {
+  children: React.ReactNode;
+  scale?: number;
+  className?: string;
+}
+
 export const MotionHover = ({
   children,
+  scale = 1.05,
+  className,
   ...props
-}: {
-  children: React.ReactNode;
-}) => {
+}: MotionHoverProps & Omit<HTMLMotionProps<"div">, "whileHover" | "whileTap">) => {
   return (
     <motion.div
+      className={className}
       {...props}
-      whileHover={{ scale: 1.05, transition: { duration: 0.2 } }}
+      whileHover={{ scale, transition: { duration: 0.2 } }}
       whileTap={{ scale: 0.95 }}
     >
       {children}
@@ -91,14 +101,18 @@ export const MotionHover = ({
   );
 };
 
+interface MotionListProps {
+  children: React.ReactNode;
+  staggerDelay?: number;
+  className?: string;
+}
+
 export const MotionList = ({
   children,
   staggerDelay = 0.1,
+  className,
   ...props
-}: {
-  children: React.ReactNode;
-  staggerDelay?: number;
-}) => {
+}: MotionListProps & Omit<HTMLMotionProps<"div">, "variants" | "initial" | "animate">) => {
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
@@ -116,6 +130,7 @@ export const MotionList = ({
 
   return (
     <motion.div
+      className={className}
       {...props}
       variants={containerVariants}
       initial="hidden"
